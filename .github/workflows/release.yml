@@ -1,0 +1,31 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # The tag is the version: v1.2.3 releases 1.2.3, with its own zip as the download.
+      - name: Stamp module.json
+        run: |
+          jq --arg version "${GITHUB_REF_NAME#v}" \
+             --arg download "https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/h13.zip" \
+             '.version = $version | .download = $download' module.json > stamped.json
+          mv stamped.json module.json
+
+      - name: Zip the module
+        run: zip -r h13.zip module.json h13.js lang assets README.md LICENSE
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" module.json h13.zip --verify-tag --title "$GITHUB_REF_NAME" --generate-notes

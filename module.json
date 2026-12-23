@@ -24,10 +24,14 @@
   ],
   "authors": [
     {
-      "name": "Robert Morris"
+      "name": "wibob"
     }
   ],
   "esmodules": [
     "h13.js"
-  ]
+  ],
+  "license": "LICENSE",
+  "url": "https://github.com/wibobm/h13",
+  "manifest": "https://github.com/wibobm/h13/releases/latest/download/module.json",
+  "download": "https://github.com/wibobm/h13/releases/latest/download/h13.zip"
 }
