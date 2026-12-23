@@ -29,14 +29,6 @@ To install by hand, unzip `h13.zip` from the [latest release](https://github.com
 Each player picks the dice for themselves: open Dice So Nice's **3D Dice Settings** and choose **H13** as the dice preset.
 Nobody's dice change until they do.
 
-## Release
-
-Push a version tag. The GitHub Action sets the version in `module.json` from the tag and publishes the release:
-
-```
-git tag v1.0.0
-git push origin v1.0.0
-```
 
 ## License
 
