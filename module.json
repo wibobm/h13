@@ -1,0 +1,33 @@
+{
+  "id": "h13",
+  "title": "H13 Dice",
+  "description": "A Dice So Nice! preset with the H13 badge on the highest face of each die. Pick it in 3D Dice Settings.",
+  "version": "1.0.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14"
+  },
+  "relationships": {
+    "requires": [
+      {
+        "id": "dice-so-nice",
+        "type": "module"
+      }
+    ]
+  },
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "authors": [
+    {
+      "name": "Robert Morris"
+    }
+  ],
+  "esmodules": [
+    "h13.js"
+  ]
+}

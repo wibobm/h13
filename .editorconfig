@@ -1,0 +1,29 @@
+# EditorConfig keeps indentation/whitespace consistent across editors and tools.
+# https://editorconfig.org  — VS Code: install "EditorConfig for VS Code"
+# (editorconfig.editorconfig); Prettier and most editors honor it natively.
+root = true
+
+# Defaults: 4-space, no tabs (JS, .mjs, .hbs, .css, system.json, jsconfig.json, ...).
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+# YAML is conventionally 2-space (e.g. .eslintrc.yml).
+[*.{yml,yaml}]
+indent_size = 2
+
+# Localization files are 2-space.
+[lang/**.json]
+indent_size = 2
+
+# npm owns these and rewrites them at 2-space on install.
+[{package.json,package-lock.json}]
+indent_size = 2
+
+# Markdown uses trailing spaces for hard line breaks.
+[*.md]
+trim_trailing_whitespace = false
