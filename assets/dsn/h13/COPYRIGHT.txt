@@ -1,0 +1,4 @@
+The H13 logo and the images in this folder are copyright (c) Halfling13 Hobbies
+(https://www.halfling13.com/). All rights reserved.
+
+They are not covered by this module's MIT license.

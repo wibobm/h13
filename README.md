@@ -42,4 +42,7 @@ and edges, and a blue (`#2896cc`) outline. They can be changed, and picking H13 
 
 ## License
 
-[MIT](LICENSE)
+The code is licensed under the [MIT License](LICENSE), copyright © 2026 Robert Morris.
+
+The MIT License does not cover the H13 logo or the images in `assets/dsn/h13`. They are copyright ©
+[Halfling13 Hobbies](https://www.halfling13.com/). All rights reserved.
