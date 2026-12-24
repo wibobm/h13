@@ -34,6 +34,8 @@ To install by hand, unzip `h13.zip` from the [latest release](https://github.com
 * Each player picks the dice for themselves: open Dice So Nice's **3D Dice Settings** and choose **H13** as the dice preset.
 Nobody's dice change until they do.
 
+* The first time a player picks H13, it also sets the theme to custom and fills in the H13 colors: white labels, black dice
+and edges, and a blue (`#2896cc`) outline. They can be changed, and picking H13 again leaves the player's colors alone.
 
   <img width="480"  alt="CleanShot 2026-12-23 at 6 02 45 PM" src="https://github.com/user-attachments/assets/d4bdec92-6574-4a83-8324-9e8b1da86e32" />
 
