@@ -1,9 +1,12 @@
-# H13 Dice
+# H13 Hobbies 
 
-A [Dice So Nice!](https://foundryvtt.com/packages/dice-so-nice) preset for Foundry VTT that puts the H13 badge on the
-highest face of the d4, d6, d8, d10, d12, d20 and d100 (the 0 of the d10, the 00 of the d100).
+A [Dice So Nice!](https://foundryvtt.com/packages/dice-so-nice) preset for Foundry VTT that puts the [Halfling13 Hobbies](https://www.halfling13.com/) badge on the highest face of the d4, d6, d8, d10, d12, d20 and d100 (the 0 of the d10, the 00 of the d100).
 
-![The H13 badge](assets/dsn/h13/h13-d6.webp)
+<img width="196" height="94" alt="CleanShot 2026-12-23 at 6 00 10 PM" src="https://github.com/user-attachments/assets/e25fe316-479e-44fe-9c87-d0db5811b7f2" />
+
+<img height="94" alt="CleanShot 2026-12-23 at 5 59 56 PM" src="https://github.com/user-attachments/assets/91e7669f-119d-43a9-a729-cce4e52ce309" />
+
+<img height="94" alt="CleanShot 2026-12-23 at 6 01 10 PM" src="https://github.com/user-attachments/assets/d2294aea-2327-4556-866a-1dfa4e69923f" />
 
 ## Requirements
 
@@ -26,8 +29,13 @@ To install by hand, unzip `h13.zip` from the [latest release](https://github.com
 
 ## Use
 
-Each player picks the dice for themselves: open Dice So Nice's **3D Dice Settings** and choose **H13** as the dice preset.
+* GM installs and activates the module for the FVTT world.
+
+* Each player picks the dice for themselves: open Dice So Nice's **3D Dice Settings** and choose **H13** as the dice preset.
 Nobody's dice change until they do.
+
+
+  <img width="480"  alt="CleanShot 2026-12-23 at 6 02 45 PM" src="https://github.com/user-attachments/assets/d4bdec92-6574-4a83-8324-9e8b1da86e32" />
 
 
 ## License
