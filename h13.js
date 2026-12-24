@@ -1,7 +1,6 @@
 /**
  * A Dice So Nice preset with the H13 badge on the highest face of each die (the 0 of the d10, the 00 of the d100).
- * Players pick it in 3D Dice Settings; nobody's dice are changed for them. The first
- * time a player picks it, it fills in the H13 colors.
+ * Players pick it in 3D Dice Settings; nobody's dice are changed for them. The first pick fills in the H13 colors.
  */
 
 const ART = 'modules/h13/assets/dsn/h13';
@@ -70,37 +69,32 @@ function fillColors(tab) {
     }
 }
 
-/** Fills in the H13 colors the first time H13 is picked. It counts as given on Save, so a canceled window does not. */
-function giveColorsOnce(element) {
-    let filled = false;
+/** The settings windows, by their form element, that have had the colors filled in. */
+const filled = new WeakSet();
 
-    // Capture runs before Dice So Nice's own listener, which then previews and unlocks these colors.
-    element.addEventListener('change', ({ target }) => {
-        const picked = target.matches('[data-system]') && target.value === PRESET.id;
-        if (!picked || filled || game.settings.get(PRESET.id, COLORS_GIVEN)) {
-            return;
-        }
-        fillColors(target.closest('.tabAppearance'));
-        filled = true;
-    }, { capture: true });
-
-    element.addEventListener('submit', () => {
-        if (filled) {
-            game.settings.set(PRESET.id, COLORS_GIVEN, true)
-                .catch((e) => console.error('h13: the colors could not be marked as given', e));
-        }
-    });
-}
-
-const watched = new WeakSet();
-
-/** The settings window can render again on the same element, which keeps its listeners. */
-function hookRenderDiceConfig(app, element) {
-    if (watched.has(element)) {
+/** Fills in the H13 colors the first time H13 is picked. */
+function giveColors({ target, currentTarget }) {
+    const picked = target.matches('[data-system]') && target.value === PRESET.id;
+    if (!picked || filled.has(currentTarget) || game.settings.get(PRESET.id, COLORS_GIVEN)) {
         return;
     }
-    watched.add(element);
-    giveColorsOnce(element);
+    fillColors(target.closest('.tabAppearance'));
+    filled.add(currentTarget);
+}
+
+/** The colors count as given on Save, so a canceled window does not use up the first pick. */
+function markGiven({ currentTarget }) {
+    if (filled.has(currentTarget)) {
+        game.settings.set(PRESET.id, COLORS_GIVEN, true)
+            .catch((e) => console.error('h13: the colors could not be marked as given', e));
+    }
+}
+
+/** Rendering again on the same element adds nothing: the browser ignores a listener it already has. */
+function hookRenderDiceConfig(app, element) {
+    // Capture runs before Dice So Nice's own listener, which then previews and unlocks these colors.
+    element.addEventListener('change', giveColors, { capture: true });
+    element.addEventListener('submit', markGiven);
 }
 
 Hooks.once('init', registerSettings);
