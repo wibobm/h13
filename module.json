@@ -2,7 +2,7 @@
   "id": "h13",
   "title": "H13 Dice",
   "description": "A Dice So Nice! preset with the H13 badge on the highest face of each die. Pick it in 3D Dice Settings.",
-  "version": "1.0.0",
+  "version": "1.1.1",
   "compatibility": {
     "minimum": "14",
     "verified": "14"
